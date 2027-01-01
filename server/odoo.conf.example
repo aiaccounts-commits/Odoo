@@ -1,0 +1,7 @@
+[options]
+db_host = localhost
+db_user = odoo
+db_password = CHANGE_ME
+db_port = 5432
+addons_path = ./server/odoo/addons,./custom_addons
+default_productivity_apps = True

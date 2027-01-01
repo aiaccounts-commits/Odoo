@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="web_home_menu.HomeMenu">
+        <div class="o_home_menu h-100 overflow-auto" tabindex="-1">
+            <div class="o_home_menu_scrollable container">
+                <div t-if="this.state.query" class="o_home_menu_search_bar mx-auto mb-4">
+                    <i class="oi o_home_menu_search_icon" data-icon="search"/>
+                    <input
+                        t-ref="this.inputRef"
+                        type="text"
+                        class="o_home_menu_search_input"
+                        placeholder="Search..."
+                        t-att-value="this.state.query"
+                        t-on-input="this.onSearchInput"
+                    />
+                    <button
+                        type="button"
+                        class="o_home_menu_search_clear btn btn-link p-0"
+                        title="Clear search"
+                        t-on-click="this.clearSearch"
+                    >
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+
+                <div t-if="this.displayedApps.length" t-ref="this.gridRef" class="o_apps" role="listbox">
+                    <a
+                        t-foreach="this.displayedApps"
+                        t-as="app"
+                        t-key="app.id"
+                        class="o_app"
+                        t-att-class="{
+                            'o_focused': app_index === this.state.focusedIndex,
+                            'o_disabled_offline': !this.isAvailable(app),
+                        }"
+                        t-att-href="this.getAppHref(app)"
+                        t-att-data-menu-xmlid="app.xmlid"
+                        t-on-click.prevent="() => this.openApp(app)"
+                        t-on-mouseenter="() => { this.state.focusedIndex = app_index; }"
+                        role="option"
+                        t-att-aria-selected="app_index === this.state.focusedIndex ? 'true' : 'false'"
+                    >
+                        <div class="o_app_icon_wrapper">
+                            <img
+                                t-if="app.webIconData"
+                                class="o_app_icon"
+                                t-att-src="app.webIconData"
+                                t-att-alt="app.name"
+                                draggable="false"
+                                t-on-error="(ev) => { ev.target.src = '/web/static/img/default_icon_app.png'; }"
+                            />
+                            <div
+                                t-elif="app.webIconInfo"
+                                class="o_app_icon o_app_icon_fallback"
+                                t-attf-style="background-color: {{ app.webIconInfo.bgColor || '#ffffff' }}; color: {{ app.webIconInfo.color || '#714B67' }};"
+                            >
+                                <i t-if="app.webIconInfo.isFa" t-att-class="app.webIconInfo.icon"/>
+                                <i t-else="" class="oi" t-att-data-icon="app.webIconInfo.icon"/>
+                            </div>
+                        </div>
+                        <div class="o_caption" t-out="app.name"/>
+                    </a>
+                </div>
+
+                <div t-else="" class="o_home_menu_no_result text-center text-muted py-5">
+                    No matching applications found.
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,22 @@
+# Local Windows runtime/installer folders (not tracked)
+python/
+nssm/
+thirdparty/
+vcredist/
+Uninstall.exe
+
+# Local Odoo configuration & logs
+server/odoo.conf
+*.log
+*.jsonl
+
+# Python caches
+__pycache__/
+*.py[co]
+*.egg-info/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
